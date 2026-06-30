@@ -1,0 +1,40 @@
+{
+  "name": "molecolar.it",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:up": "docker run -d --name molecolar-db --restart unless-stopped -e POSTGRES_USER=molecolar -e POSTGRES_PASSWORD=molecolar -e POSTGRES_DB=molecolar -p 5433:5432 -v molecolar-pgdata:/var/lib/postgresql/data postgres:16",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@react-three/drei": "^10.7.7",
+    "@react-three/fiber": "^9.6.1",
+    "@react-three/postprocessing": "^3.0.4",
+    "bcryptjs": "^3.0.3",
+    "next": "16.2.9",
+    "next-auth": "^5.0.0-beta.31",
+    "postprocessing": "^6.39.2",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "three": "^0.185.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "prisma": "^6.19.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

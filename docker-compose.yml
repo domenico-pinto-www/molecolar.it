@@ -1,0 +1,18 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16
+    container_name: molecolar-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: molecolar
+      POSTGRES_PASSWORD: molecolar
+      POSTGRES_DB: molecolar
+    ports:
+      - "5433:5432"
+    volumes:
+      - molecolar-pgdata:/var/lib/postgresql/data
+
+volumes:
+  molecolar-pgdata:
